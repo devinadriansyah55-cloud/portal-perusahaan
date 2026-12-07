@@ -1,8 +1,8 @@
+import { CompanyItem } from "@/components/admin/company-item";
 import { db } from "@/db";
 import { companies, inquiries } from "@/db/schema";
 import { desc } from "drizzle-orm";
 import { AdminCompanyForm } from "@/components/admin/admin-company-form";
-import { deleteCompanyAction } from "@/config/admin-operations";
 import { deleteInquiryAction } from "@/config/inquiry-actions";
 import { logoutAdminAction } from "@/config/auth-actions";
 import { cookies } from "next/headers";
@@ -21,30 +21,7 @@ async function CompanyList() {
       {companyList.length === 0 ? (
         <p className="p-4 text-sm text-gray-500">Belum ada data perusahaan.</p>
       ) : (
-        companyList.map((item) => (
-          <div
-            key={item.id}
-            className="flex items-start justify-between gap-4 p-4"
-          >
-            <div>
-              <h3 className="font-medium text-gray-900">{item.name}</h3>
-              <span className="text-xs font-semibold text-blue-600">
-                {item.industry}
-              </span>
-              <p className="mt-1 text-sm text-gray-600">{item.description}</p>
-            </div>
-
-            <form action={deleteCompanyAction}>
-              <input type="hidden" name="id" value={item.id} />
-              <button
-                type="submit"
-                className="rounded-md border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-100"
-              >
-                Hapus
-              </button>
-            </form>
-          </div>
-        ))
+        companyList.map((item) => <CompanyItem key={item.id} item={item} />)
       )}
     </div>
   );
