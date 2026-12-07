@@ -1,136 +1,51 @@
-import { CompanyItem } from "@/components/admin/company-item";
 import { db } from "@/db";
-import { companies, inquiries } from "@/db/schema";
+import { companies } from "@/db/schema";
 import { desc } from "drizzle-orm";
-import { AdminCompanyForm } from "@/components/admin/admin-company-form";
-import { deleteInquiryAction } from "@/config/inquiry-actions";
-import { logoutAdminAction } from "@/config/auth-actions";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { ContactForm } from "@/components/contact-form";
+import { CompanyDirectory } from "@/components/company-directory";
 import Link from "next/link";
-import { Suspense } from "react";
 
-async function CompanyList() {
+export default async function HomePage() {
   const companyList = await db
     .select()
     .from(companies)
     .orderBy(desc(companies.createdAt));
 
   return (
-    <div className="divide-y rounded-lg border bg-white">
-      {companyList.length === 0 ? (
-        <p className="p-4 text-sm text-gray-500">Belum ada data perusahaan.</p>
-      ) : (
-        companyList.map((item) => <CompanyItem key={item.id} item={item} />)
-      )}
-    </div>
-  );
-}
-
-async function InquiryList() {
-  const inquiryList = await db
-    .select()
-    .from(inquiries)
-    .orderBy(desc(inquiries.createdAt));
-
-  return (
-    <div className="divide-y rounded-lg border bg-white">
-      {inquiryList.length === 0 ? (
-        <p className="p-4 text-sm text-gray-500">Belum ada pesan masuk.</p>
-      ) : (
-        inquiryList.map((msg) => (
-          <div
-            key={msg.id}
-            className="flex items-start justify-between gap-4 p-4"
+    <div className="min-h-screen bg-gray-50 text-gray-900">
+      <header className="border-b bg-white">
+        <div className="mx-auto flex max-w-5xl items-center justify-between px-6 py-4">
+          <Link href="/" className="text-lg font-bold text-blue-600">
+            Portal Perusahaan
+          </Link>
+          <Link
+            href="/admin"
+            className="rounded-md bg-gray-900 px-4 py-2 text-xs font-semibold text-white hover:bg-gray-800"
           >
-            <div>
-              <div className="flex items-center gap-2">
-                <h3 className="font-semibold text-gray-900">{msg.senderName}</h3>
-                <span className="text-xs text-blue-600">({msg.senderEmail})</span>
-              </div>
-              <p className="mt-2 text-sm text-gray-700">{msg.message}</p>
-            </div>
-
-            <form action={deleteInquiryAction}>
-              <input type="hidden" name="id" value={msg.id} />
-              <button
-                type="submit"
-                className="rounded-md border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 hover:bg-red-100"
-              >
-                Hapus
-              </button>
-            </form>
-          </div>
-        ))
-      )}
-    </div>
-  );
-}
-
-async function AdminGuard({ children }: { children: React.ReactNode }) {
-  const cookieStore = await cookies();
-  const session = cookieStore.get("admin_session");
-
-  if (!session || session.value !== "authenticated") {
-    redirect("/login");
-  }
-
-  return <>{children}</>;
-}
-
-export default function AdminPage() {
-  return (
-    <Suspense
-      fallback={
-        <div className="min-h-screen bg-gray-50 p-8 text-sm text-gray-500">
-          Memeriksa sesi admin...
+            Panel Admin
+          </Link>
         </div>
-      }
-    >
-      <AdminGuard>
-        <main className="min-h-screen bg-gray-50 p-8 text-gray-900">
-          <div className="mx-auto max-w-4xl space-y-8">
-            <header className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <h1 className="text-2xl font-bold">Admin CMS Dashboard</h1>
-                <p className="text-sm text-gray-500">
-                  Kelola data perusahaan, konten utama, dan pesan masuk pengunjung.
-                </p>
-              </div>
-              <div className="flex items-center gap-3">
-                <Link
-                  href="/"
-                  className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm font-medium text-gray-700 hover:bg-gray-100"
-                >
-                  Lihat Website Utama →
-                </Link>
-                <form action={logoutAdminAction}>
-                  <button
-                    type="submit"
-                    className="rounded-md bg-red-600 px-4 py-2 text-sm font-medium text-white hover:bg-red-700"
-                  >
-                    Logout
-                  </button>
-                </form>
-              </div>
-            </header>
+      </header>
 
-            <AdminCompanyForm />
+      <main className="mx-auto max-w-5xl space-y-12 px-6 py-12">
+        <section className="space-y-3">
+          <h1 className="text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+            Solusi Perangkat Lunak &amp; Infrastruktur Digital
+          </h1>
+          <p className="max-w-2xl text-base text-gray-600">
+            Daftar unit bisnis dan mitra perusahaan yang terkelola secara
+            terpusat melalui sistem CMS.
+          </p>
+        </section>
 
-            <section className="space-y-3">
-              <h2 className="text-lg font-semibold">
-                Daftar Perusahaan Terdaftar
-              </h2>
-              <CompanyList />
-            </section>
+        <section>
+          <CompanyDirectory companies={companyList} />
+        </section>
 
-            <section className="space-y-3">
-              <h2 className="text-lg font-semibold">Kotak Masuk Pesan Klien</h2>
-              <InquiryList />
-            </section>
-          </div>
-        </main>
-      </AdminGuard>
-    </Suspense>
+        <section>
+          <ContactForm />
+        </section>
+      </main>
+    </div>
   );
 }
