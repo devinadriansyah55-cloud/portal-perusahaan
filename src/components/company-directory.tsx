@@ -33,10 +33,10 @@ export function CompanyDirectory({ companies }: { companies: Company[] }) {
   });
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6 sm:space-y-8">
       {/* Bar Pencarian & Filter */}
       <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs sm:p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex flex-col gap-3.5 sm:gap-4 lg:flex-row lg:items-center lg:justify-between">
           {/* Input Pencarian dengan Ikon */}
           <div className="relative w-full lg:max-w-md">
             <svg
@@ -79,7 +79,7 @@ export function CompanyDirectory({ companies }: { companies: Company[] }) {
                   key={industry}
                   type="button"
                   onClick={() => setSelectedIndustry(industry)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
+                  className={`whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-semibold transition-all sm:px-4 ${
                     isActive
                       ? "bg-blue-600 text-white shadow-sm shadow-blue-600/25"
                       : "bg-slate-100 text-slate-600 hover:bg-slate-200/80 hover:text-slate-900"
@@ -92,7 +92,7 @@ export function CompanyDirectory({ companies }: { companies: Company[] }) {
           </div>
         </div>
 
-        <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-xs text-slate-500">
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3 text-xs text-slate-500">
           <span>
             Menampilkan{" "}
             <strong className="font-semibold text-slate-800">
@@ -117,7 +117,7 @@ export function CompanyDirectory({ companies }: { companies: Company[] }) {
 
       {/* Grid Kartu Perusahaan */}
       {filteredCompanies.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-12 text-center">
+        <div className="rounded-2xl border border-dashed border-slate-300 bg-white p-8 text-center sm:p-12">
           <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-slate-100 text-slate-400">
             <svg
               className="h-6 w-6"
@@ -141,7 +141,7 @@ export function CompanyDirectory({ companies }: { companies: Company[] }) {
           </p>
         </div>
       ) : (
-        <div className="grid gap-6 md:grid-cols-2">
+        <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2">
           {filteredCompanies.map((item) => {
             const initials = item.name
               .split(" ")
@@ -153,31 +153,31 @@ export function CompanyDirectory({ companies }: { companies: Company[] }) {
             return (
               <article
                 key={item.id}
-                className="group relative flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg hover:shadow-slate-200/60"
+                className="group relative flex min-w-0 flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-blue-300 hover:shadow-lg hover:shadow-slate-200/60 sm:p-6"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-4">
+                <div className="min-w-0">
+                  <div className="flex flex-wrap items-start justify-between gap-3">
                     {/* Avatar Inisial Perusahaan */}
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold tracking-wider text-white shadow-sm">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 text-sm font-bold tracking-wider text-white shadow-sm sm:h-12 sm:w-12">
                       {initials || "PT"}
                     </div>
 
-                    <span className="inline-flex items-center rounded-full border border-blue-100 bg-blue-50/80 px-3 py-1 text-xs font-semibold text-blue-700">
+                    <span className="inline-flex max-w-full items-center truncate rounded-full border border-blue-100 bg-blue-50/80 px-3 py-1 text-xs font-semibold text-blue-700">
                       {item.industry}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-lg font-bold tracking-tight text-slate-900 transition-colors group-hover:text-blue-600">
+                  <h3 className="mt-4 break-words text-base font-bold tracking-tight text-slate-900 transition-colors group-hover:text-blue-600 sm:mt-5 sm:text-lg">
                     {item.name}
                   </h3>
 
-                  <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-slate-600">
+                  <p className="mt-2 line-clamp-3 break-words text-sm leading-relaxed text-slate-600">
                     {item.description ||
                       "Mitra terverifikasi dalam jaringan ekosistem perusahaan."}
                   </p>
                 </div>
 
-                <div className="mt-6 flex items-center justify-between border-t border-slate-100 pt-4 text-xs font-medium text-slate-500">
+                <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 text-xs font-medium text-slate-500 sm:mt-6">
                   <span className="inline-flex items-center gap-1.5 text-emerald-600">
                     <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
                     Mitra Terverifikasi

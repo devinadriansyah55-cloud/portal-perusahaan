@@ -21,7 +21,7 @@ async function AdminDashboardContent() {
   return (
     <div className="space-y-8">
       {/* Kartu Statistik Ringkasan */}
-      <div className="grid gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-4">
         <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
           <p className="text-xs font-semibold uppercase tracking-wider text-slate-400">
             Total Perusahaan
@@ -98,33 +98,33 @@ async function AdminDashboardContent() {
             inquiryList.map((msg) => (
               <div
                 key={msg.id}
-                className="flex flex-col justify-between gap-4 p-5 transition hover:bg-slate-50/70 sm:flex-row sm:items-start"
+                className="flex flex-col justify-between gap-4 p-4 transition hover:bg-slate-50/70 sm:flex-row sm:items-start sm:p-5"
               >
-                <div className="space-y-1.5">
+                <div className="min-w-0 space-y-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700">
+                    <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-blue-100 text-xs font-bold text-blue-700">
                       {msg.senderName.charAt(0).toUpperCase()}
                     </span>
-                    <h3 className="font-semibold text-slate-900">
+                    <h3 className="break-words font-semibold text-slate-900">
                       {msg.senderName}
                     </h3>
                     <a
                       href={`mailto:${msg.senderEmail}`}
-                      className="rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-blue-600 hover:bg-blue-50"
+                      className="break-all rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-blue-600 hover:bg-blue-50"
                     >
                       {msg.senderEmail}
                     </a>
                   </div>
-                  <p className="pl-9 text-sm leading-relaxed text-slate-600">
+                  <p className="break-words text-sm leading-relaxed text-slate-600 sm:pl-9">
                     {msg.message}
                   </p>
                 </div>
 
-                <form action={deleteInquiryAction} className="shrink-0 pl-9 sm:pl-0">
+                <form action={deleteInquiryAction} className="shrink-0 sm:pl-0">
                   <input type="hidden" name="id" value={msg.id} />
                   <button
                     type="submit"
-                    className="rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-100"
+                    className="inline-flex min-h-[36px] w-full items-center justify-center rounded-lg border border-red-200 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-600 transition hover:bg-red-100 sm:w-auto"
                   >
                     Hapus
                   </button>
@@ -162,32 +162,32 @@ export default function AdminPage() {
         <div className="min-h-screen bg-slate-50 text-slate-900">
           {/* Top Bar Admin */}
           <header className="sticky top-0 z-30 border-b border-slate-200 bg-white/90 backdrop-blur-md">
-            <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+            <div className="mx-auto flex max-w-5xl flex-col gap-3 px-4 py-3.5 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-4">
               <div className="flex items-center gap-3">
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-white">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-slate-900 text-xs font-bold text-white">
                   CMS
                 </div>
-                <div>
-                  <h1 className="text-base font-bold text-slate-900 sm:text-lg">
+                <div className="min-w-0">
+                  <h1 className="truncate text-base font-bold text-slate-900 sm:text-lg">
                     Admin CMS Dashboard
                   </h1>
-                  <p className="text-xs text-slate-500">
+                  <p className="truncate text-xs text-slate-500">
                     Kelola data perusahaan &amp; pesan masuk pengunjung
                   </p>
                 </div>
               </div>
 
-              <div className="flex items-center gap-2.5">
+              <div className="flex w-full items-center gap-2.5 sm:w-auto">
                 <Link
                   href="/"
-                  className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
+                  className="inline-flex min-h-[38px] flex-1 items-center justify-center rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-center text-xs font-semibold text-slate-700 transition hover:bg-slate-100 sm:flex-initial sm:px-4"
                 >
                   Lihat Website Utama →
                 </Link>
-                <form action={logoutAdminAction}>
+                <form action={logoutAdminAction} className="shrink-0">
                   <button
                     type="submit"
-                    className="rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-red-700"
+                    className="inline-flex min-h-[38px] items-center justify-center rounded-xl bg-red-600 px-4 py-2 text-xs font-semibold text-white shadow-xs transition hover:bg-red-700"
                   >
                     Logout
                   </button>
@@ -196,7 +196,7 @@ export default function AdminPage() {
             </div>
           </header>
 
-          <main className="mx-auto max-w-5xl px-6 py-8">
+          <main className="mx-auto max-w-5xl px-4 py-6 sm:px-6 sm:py-8">
             <AdminDashboardContent />
           </main>
         </div>
